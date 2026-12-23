@@ -1,0 +1,1536 @@
+/*
+ * Ambika Industries - Public Design System & Main Stylesheet
+ * Industrial stainless steel aesthetic inspired by omshivsteel.com
+ *
+ * Sections:
+ * 1. Design Tokens (:root)
+ * 2. Base & Typography
+ * 3. Reusable Buttons, Badges & Section Headings
+ * 4. Topbar & Sticky Header / Navbar
+ * 5. Hero Section
+ * 6. Trust Strip & Overview Section
+ * 7. Product Category Cards
+ * 8. Why Choose Us / Capabilities
+ * 9. Gallery Preview Grid
+ * 10. CTA Banner
+ * 11. Footer & Floating WhatsApp Button
+ * 12. Utility & Scroll-to-Top
+ */
+
+/* --------------------------------------------------------------------------
+ * 1. Design Tokens
+ * -------------------------------------------------------------------------- */
+:root {
+    --ai-navy: #0b1f3a;
+    --ai-navy-dark: #071528;
+    --ai-slate: #163357;
+    --ai-blue: #1d63b8;
+    --ai-blue-hover: #154d91;
+    --ai-accent: #d97706;
+    --ai-accent-hover: #b45309;
+    --ai-steel-100: #f4f6f9;
+    --ai-steel-200: #e6ebf1;
+    --ai-steel-300: #cbd5e1;
+    --ai-steel-500: #64748b;
+    --ai-text: #1e293b;
+    --ai-text-muted: #526071;
+    --ai-white: #ffffff;
+    --ai-whatsapp: #25d366;
+    --ai-whatsapp-hover: #1ebe5b;
+
+    --ai-font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --ai-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+    --ai-radius-sm: 6px;
+    --ai-radius: 12px;
+    --ai-radius-lg: 18px;
+    --ai-shadow-sm: 0 2px 10px rgba(11, 31, 58, 0.06);
+    --ai-shadow-md: 0 10px 30px rgba(11, 31, 58, 0.10);
+    --ai-shadow-lg: 0 20px 45px rgba(11, 31, 58, 0.16);
+    --ai-transition: 0.25s ease;
+}
+
+/* Ambika logo palette and white-surface public redesign */
+:root {
+    --ai-navy: #54352f;
+    --ai-navy-dark: #35221e;
+    --ai-slate: #715b56;
+    --ai-blue: #1688c7;
+    --ai-blue-hover: #116f9f;
+    --ai-accent: #b52b35;
+    --ai-accent-hover: #94212a;
+    --ai-gold: #1688c7;
+    --ai-gold-soft: #edf8fc;
+    --ai-gold-hover: #116f9f;
+}
+
+/* Keep all public surfaces clean and white, including shared chrome. */
+.site-topbar {
+    background: #5a211f;
+    color: #ffffff;
+    border-bottom: 3px solid #1688c7;
+}
+
+.site-topbar a,
+.site-topbar i {
+    color: #ffffff !important;
+}
+
+.site-header,
+.page-breadcrumb,
+.products-hero-bar,
+.catalog-toolbar,
+.cta-banner {
+    background: #ffffff;
+}
+
+.page-breadcrumb {
+    border-bottom: 1px solid var(--ai-steel-200);
+}
+
+.cta-banner {
+    color: var(--ai-text);
+    border: 1px solid var(--ai-steel-200);
+    border-left: 5px solid var(--ai-blue);
+    box-shadow: var(--ai-shadow-md);
+}
+
+.cta-banner h2,
+.cta-banner p {
+    color: var(--ai-navy);
+}
+
+.site-footer {
+    background: #ffffff;
+    color: var(--ai-text-muted);
+    border-top: 1px solid var(--ai-steel-200);
+}
+
+.footer-heading,
+.footer-contact-item a,
+.footer-links a,
+.footer-gstin strong,
+.site-footer p,
+.footer-bottom {
+    color: var(--ai-navy) !important;
+}
+
+.site-footer .text-white-50,
+.site-footer .text-warning {
+    color: var(--ai-text-muted) !important;
+}
+
+.footer-links a,
+.footer-contact-item a {
+    opacity: 0.82;
+}
+
+.footer-links a:hover,
+.footer-contact-item a:hover {
+    color: var(--ai-blue) !important;
+    opacity: 1;
+}
+
+.footer-contact-item i,
+.footer-heading::after {
+    color: var(--ai-blue);
+    background: var(--ai-blue);
+}
+
+.footer-contact-item i {
+    background: transparent;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--ai-steel-200);
+    color: var(--ai-text-muted) !important;
+}
+
+.footer-logo-img {
+    max-height: 76px;
+}
+
+/* Polished industrial footer inspired by the Om Shiv Steel reference */
+.site-footer {
+    background: #5a211f !important;
+    color: rgba(255, 255, 255, 0.82) !important;
+    border-top: 4px solid #1688c7;
+    padding-top: 3.75rem;
+}
+
+.site-footer .footer-logo-box {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 0.55rem 0.7rem;
+    box-shadow: 0 8px 24px rgba(26, 8, 7, 0.24);
+}
+
+.site-footer .footer-logo-img {
+    display: block;
+    max-height: 72px;
+    width: auto;
+}
+
+.site-footer .footer-heading {
+    color: #ffffff !important;
+    letter-spacing: 0.02em;
+}
+
+.site-footer .footer-heading::after {
+    background: #1688c7 !important;
+}
+
+.site-footer p,
+.site-footer .footer-gstin,
+.site-footer .footer-gstin strong,
+.site-footer .text-white-50,
+.site-footer .text-warning {
+    color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.site-footer .footer-links a,
+.site-footer .footer-contact-item a {
+    color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.site-footer .footer-links a:hover,
+.site-footer .footer-contact-item a:hover {
+    color: #77c5eb !important;
+}
+
+.site-footer .footer-contact-item i,
+.site-footer .footer-links i {
+    color: #f1b90e;
+}
+
+.site-footer .footer-contact-item i {
+    background: transparent !important;
+}
+
+.site-footer .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.72);
+}
+
+.site-footer .btn-outline-light:hover {
+    color: #5a211f;
+}
+
+.footer-bottom {
+    background: rgba(40, 12, 11, 0.28);
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+    margin-top: 3rem;
+}
+
+.footer-bottom p,
+.footer-bottom p strong {
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Base & Typography
+ * -------------------------------------------------------------------------- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--ai-font-body);
+    color: var(--ai-text);
+    background-color: var(--ai-white);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand {
+    font-family: var(--ai-font-heading);
+    color: var(--ai-navy);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+a {
+    text-decoration: none;
+    transition: color var(--ai-transition), background-color var(--ai-transition), border-color var(--ai-transition), transform var(--ai-transition), box-shadow var(--ai-transition);
+}
+
+.section-padding {
+    padding: 4.5rem 0;
+}
+
+.bg-steel {
+    background-color: var(--ai-white);
+}
+
+.bg-navy {
+    background-color: var(--ai-navy);
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Reusable Buttons, Badges & Section Headings
+ * -------------------------------------------------------------------------- */
+.btn-ai-primary {
+    background-color: var(--ai-blue);
+    border-color: var(--ai-blue);
+    color: var(--ai-white);
+    font-weight: 600;
+    padding: 0.65rem 1.4rem;
+    border-radius: var(--ai-radius-sm);
+}
+
+.btn-ai-primary:hover,
+.btn-ai-primary:focus {
+    background-color: var(--ai-blue-hover);
+    border-color: var(--ai-blue-hover);
+    color: var(--ai-white);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(29, 99, 184, 0.28);
+}
+
+.btn-ai-accent {
+    background-color: var(--ai-accent);
+    border-color: var(--ai-accent);
+    color: var(--ai-white);
+    font-weight: 600;
+    padding: 0.65rem 1.4rem;
+    border-radius: var(--ai-radius-sm);
+}
+
+.btn-ai-accent:hover,
+.btn-ai-accent:focus {
+    background-color: var(--ai-accent-hover);
+    border-color: var(--ai-accent-hover);
+    color: var(--ai-white);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.30);
+}
+
+.btn-ai-outline-light {
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    color: var(--ai-white);
+    font-weight: 600;
+    padding: 0.65rem 1.4rem;
+    border-radius: var(--ai-radius-sm);
+    background-color: transparent;
+}
+
+.btn-ai-outline-light:hover,
+.btn-ai-outline-light:focus {
+    background-color: var(--ai-white);
+    border-color: var(--ai-white);
+    color: var(--ai-navy);
+}
+
+.section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ai-blue);
+    margin-bottom: 0.6rem;
+}
+
+.section-eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 2px;
+    background-color: var(--ai-accent);
+    display: inline-block;
+}
+
+.section-title {
+    font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+    margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+    color: var(--ai-text-muted);
+    max-width: 660px;
+    margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Topbar & Sticky Header / Navbar
+ * -------------------------------------------------------------------------- */
+.site-topbar {
+    background: #5a211f;
+    color: #ffffff;
+    font-size: 0.78rem;
+    padding: 0.52rem 0;
+    border-bottom: 3px solid #1688c7;
+}
+
+.site-topbar a {
+    color: #ffffff;
+    opacity: 0.94;
+}
+
+.site-topbar a:hover {
+    color: #ffffff;
+    opacity: 1;
+}
+
+.topbar-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.site-topbar .topbar-item i {
+    color: #77c5eb;
+}
+
+.site-topbar > .container > .d-flex > div:first-child {
+    min-width: 0;
+}
+
+.site-topbar > .container > .d-flex > div:last-child {
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
+    padding-left: 1.25rem;
+    margin-left: 1rem;
+}
+
+.site-header .navbar {
+    min-height: 78px;
+}
+
+.brand-logo-icon {
+    filter: drop-shadow(0 2px 3px rgba(84, 53, 47, 0.12));
+}
+
+.site-header .nav-link.active {
+    color: #5a211f;
+}
+
+.site-header .nav-link.active::after {
+    background-color: #1688c7;
+}
+
+.site-header {
+    background-color: var(--ai-white);
+    border-bottom: 1px solid var(--ai-steel-200);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    transition: box-shadow var(--ai-transition), background-color var(--ai-transition);
+}
+
+.site-header.is-scrolled {
+    box-shadow: var(--ai-shadow-md);
+}
+
+.site-header .navbar {
+    padding: 0.75rem 0;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--ai-navy) 0%, var(--ai-blue) 100%);
+    color: var(--ai-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ai-font-heading);
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.03em;
+    box-shadow: 0 4px 12px rgba(11, 31, 58, 0.22);
+    flex-shrink: 0;
+}
+
+.brand-text-wrap {
+    line-height: 1.1;
+}
+
+.brand-name {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--ai-navy);
+}
+
+.brand-sub {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ai-steel-500);
+}
+
+.site-header .nav-link {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--ai-text);
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--ai-radius-sm);
+    position: relative;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link:focus {
+    color: var(--ai-blue);
+    background-color: var(--ai-steel-100);
+}
+
+.site-header .nav-link.active {
+    color: var(--ai-blue);
+}
+
+.site-header .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.15rem;
+    height: 2px;
+    background-color: var(--ai-accent);
+    border-radius: 2px;
+}
+
+.navbar-toggler {
+    border-color: var(--ai-steel-300);
+    padding: 0.35rem 0.6rem;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(29, 99, 184, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Hero Section (Pure White Background, Navy & Subtle Gold Accents)
+ * -------------------------------------------------------------------------- */
+.hero-section {
+    position: relative;
+    background-color: var(--ai-white);
+    color: var(--ai-text);
+    padding: 3.75rem 0 3.5rem;
+    border-bottom: 1px solid var(--ai-steel-200);
+    overflow: hidden;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background-color: var(--ai-gold-soft);
+    border: 1px solid rgba(200, 155, 60, 0.35);
+    color: var(--ai-navy);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.38rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1.15rem;
+}
+
+.hero-badge i {
+    color: var(--ai-gold-hover);
+}
+
+.hero-title {
+    color: var(--ai-navy);
+    font-size: clamp(2.05rem, 4vw, 3.15rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1.1rem;
+}
+
+.hero-title span {
+    color: var(--ai-gold-hover);
+}
+
+.hero-lead {
+    color: var(--ai-text-muted);
+    font-size: 1.05rem;
+    max-width: 580px;
+    margin-bottom: 1.75rem;
+}
+
+.hero-stats {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--ai-steel-200);
+}
+
+.hero-stat-num {
+    font-family: var(--ai-font-heading);
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--ai-navy);
+    line-height: 1.1;
+}
+
+.hero-stat-label {
+    font-size: 0.8rem;
+    color: var(--ai-text-muted);
+    margin-top: 0.2rem;
+}
+
+.hero-visual-card {
+    background-color: var(--ai-white);
+    border: 1px solid var(--ai-steel-200);
+    border-radius: var(--ai-radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--ai-shadow-md);
+}
+
+.hero-photo-stage {
+    border-radius: var(--ai-radius);
+    background-color: var(--ai-white);
+    border: 1px solid var(--ai-steel-200);
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0.75rem;
+}
+
+.hero-photo-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.hero-mini-tile {
+    background-color: var(--ai-white);
+    border: 1px solid var(--ai-steel-200);
+    border-radius: var(--ai-radius-sm);
+    padding: 0.75rem;
+    height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Trust Strip & Overview Section
+ * -------------------------------------------------------------------------- */
+.trust-strip {
+    background-color: var(--ai-white);
+    border-bottom: 1px solid var(--ai-steel-200);
+    padding: 1.5rem 0;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.trust-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: var(--ai-steel-100);
+    color: var(--ai-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.about-image-frame {
+    border-radius: var(--ai-radius-lg);
+    background: linear-gradient(135deg, var(--ai-navy) 0%, var(--ai-slate) 100%);
+    min-height: 360px;
+    padding: 2rem;
+    color: var(--ai-white);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--ai-shadow-md);
+}
+
+.about-image-frame::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 28px solid rgba(255, 255, 255, 0.06);
+    top: -60px;
+    right: -60px;
+}
+
+.about-badge-float {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    background-color: var(--ai-accent);
+    color: var(--ai-white);
+    padding: 0.7rem 1rem;
+    border-radius: var(--ai-radius-sm);
+    font-family: var(--ai-font-heading);
+    font-weight: 700;
+    font-size: 0.85rem;
+    box-shadow: var(--ai-shadow-sm);
+}
+
+.check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-bottom: 0.65rem;
+    color: var(--ai-text);
+    font-weight: 500;
+}
+
+.check-list i {
+    color: var(--ai-blue);
+    margin-top: 0.2rem;
+}
+
+/* --------------------------------------------------------------------------
+ * 7. Product Category Cards
+ * -------------------------------------------------------------------------- */
+.product-card {
+    background-color: var(--ai-white);
+    border: 1px solid var(--ai-steel-200);
+    border-radius: var(--ai-radius);
+    padding: 1.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--ai-transition), box-shadow var(--ai-transition), border-color var(--ai-transition);
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ai-shadow-md);
+    border-color: rgba(29, 99, 184, 0.35);
+}
+
+.product-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.15rem;
+}
+
+.product-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #eaf2fc 0%, #dce8f8 100%);
+    color: var(--ai-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.product-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.6rem;
+    border-radius: 999px;
+    background-color: var(--ai-steel-100);
+    color: var(--ai-navy);
+}
+
+.product-card-title {
+    font-size: 1.08rem;
+    margin-bottom: 0.55rem;
+}
+
+.product-card-desc {
+    font-size: 0.9rem;
+    color: var(--ai-text-muted);
+    margin-bottom: 1.25rem;
+    flex-grow: 1;
+}
+
+.product-card-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ai-blue);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.product-card-link:hover {
+    color: var(--ai-accent);
+    gap: 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+ * 8. Why Choose Us / Capabilities
+ * -------------------------------------------------------------------------- */
+.feature-card {
+    background-color: var(--ai-white);
+    border: 1px solid var(--ai-steel-200);
+    border-radius: var(--ai-radius);
+    padding: 1.6rem;
+    height: 100%;
+    box-shadow: var(--ai-shadow-sm);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: var(--ai-navy);
+    color: #fbbf24;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.industry-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background-color: var(--ai-white);
+    border: 1px solid var(--ai-steel-200);
+    border-left: 3px solid var(--ai-gold);
+    border-radius: var(--ai-radius-sm);
+    padding: 0.85rem 1rem;
+    color: var(--ai-navy);
+    font-weight: 600;
+    font-size: 0.92rem;
+    box-shadow: var(--ai-shadow-sm);
+}
+
+.industry-pill i {
+    color: var(--ai-gold-hover);
+}
+
+/* --------------------------------------------------------------------------
+ * 9. Gallery Preview Grid
+ * -------------------------------------------------------------------------- */
+.gallery-tile {
+    border-radius: var(--ai-radius);
+    background: linear-gradient(145deg, #dce4ee 0%, #c7d2e0 100%);
+    min-height: 195px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--ai-steel-200);
+    transition: transform var(--ai-transition), box-shadow var(--ai-transition);
+}
+
+.gallery-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ai-shadow-md);
+}
+
+.gallery-tile-icon {
+    position: absolute;
+    top: 1.15rem;
+    right: 1.15rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: rgba(11, 31, 58, 0.12);
+    color: var(--ai-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-tile-label {
+    font-family: var(--ai-font-heading);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ai-navy);
+}
+
+.gallery-tile-sub {
+    font-size: 0.78rem;
+    color: var(--ai-slate);
+}
+
+/* --------------------------------------------------------------------------
+ * 10. CTA Banner
+ * -------------------------------------------------------------------------- */
+.cta-banner {
+    background: linear-gradient(115deg, var(--ai-navy) 0%, var(--ai-blue) 100%);
+    border-radius: var(--ai-radius-lg);
+    padding: 3rem 2.5rem;
+    color: var(--ai-white);
+    box-shadow: var(--ai-shadow-lg);
+}
+
+.cta-banner h2 {
+    color: var(--ai-white);
+}
+
+/* --------------------------------------------------------------------------
+ * 11. Footer & Floating WhatsApp Button
+ * -------------------------------------------------------------------------- */
+.site-footer {
+    background-color: var(--ai-navy-dark);
+    color: rgba(255, 255, 255, 0.78);
+    padding-top: 4rem;
+    font-size: 0.9rem;
+}
+
+.footer-heading {
+    color: var(--ai-white);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1.15rem;
+    position: relative;
+    padding-bottom: 0.55rem;
+}
+
+.footer-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 32px;
+    height: 2px;
+    background-color: var(--ai-accent);
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.55rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.76);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.footer-links a:hover {
+    color: #fbbf24;
+    transform: translateX(3px);
+}
+
+.footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-bottom: 0.85rem;
+}
+
+.footer-contact-item i {
+    color: #fbbf24;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+.footer-contact-item a {
+    color: rgba(255, 255, 255, 0.84);
+}
+
+.footer-contact-item a:hover {
+    color: #fbbf24;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 3rem;
+    padding: 1.25rem 0;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* Floating WhatsApp Button */
+.whatsapp-float {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 1040;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--ai-whatsapp);
+    color: var(--ai-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42);
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus {
+    background-color: var(--ai-whatsapp-hover);
+    color: var(--ai-white);
+    transform: scale(1.06) translateY(-2px);
+}
+
+.back-to-top {
+    position: fixed;
+    right: 26px;
+    bottom: 88px;
+    z-index: 1039;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--ai-navy);
+    color: var(--ai-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: var(--ai-shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity var(--ai-transition), visibility var(--ai-transition), transform var(--ai-transition), background-color var(--ai-transition);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background-color: var(--ai-blue);
+}
+
+/* --------------------------------------------------------------------------
+ * 13. Products Section & IndiaMART-Style Detail Page
+ * Premium white-background UI, navy-blue & subtle gold accents
+ * -------------------------------------------------------------------------- */
+:root {
+    --ai-gold: #1688c7;
+    --ai-gold-soft: #edf8fc;
+    --ai-gold-hover: #116f9f;
+}
+
+.page-breadcrumb {
+    background-color: var(--ai-steel-100);
+    border-bottom: 1px solid var(--ai-steel-200);
+    padding: 0.75rem 0;
+    font-size: 0.85rem;
+}
+
+.page-breadcrumb .breadcrumb-item a {
+    color: var(--ai-navy);
+    font-weight: 500;
+}
+
+.page-breadcrumb .breadcrumb-item a:hover {
+    color: var(--ai-gold-hover);
+}
+
+.page-breadcrumb .breadcrumb-item.active {
+    color: var(--ai-steel-500);
+}
+
+.products-hero-bar {
+    background-color: var(--ai-white);
+    border-bottom: 1px solid var(--ai-steel-200);
+    padding: 2.75rem 0 2.25rem;
+}
+
+.products-hero-bar .eyebrow-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ai-gold-hover);
+    margin-bottom: 0.5rem;
+}
+
+.products-hero-bar .eyebrow-gold::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background-color: var(--ai-gold);
+    display: inline-block;
+}
+
+/* Filter Toolbar */
+.catalog-toolbar {
+    background-color: var(--ai-white);
+    border: 1px solid var(--ai-steel-200);
+    border-radius: var(--ai-radius);
+    padding: 0.9rem 1.15rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--ai-shadow-sm);
+}
+
+.filter-pill-btn {
+    border: 1px solid var(--ai-steel-200);
+    background-color: var(--ai-white);
+    color: var(--ai-navy);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    transition: all var(--ai-transition);
+}
+
+.filter-pill-btn:hover {
+    border-color: var(--ai-gold);
+    color: var(--ai-navy);
+    background-color: var(--ai-gold-soft);
+}
+
+.filter-pill-btn.active {
+    background-color: var(--ai-navy);
+    border-color: var(--ai-navy);
+    color: var(--ai-white);
+}
+
+/* Premium White Product Card */
+.catalog-card {
+    background-color: var(--ai-white);
+    border: 1px solid var(--ai-steel-200);
+    border-radius: var(--ai-radius);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--ai-transition), box-shadow var(--ai-transition), border-color var(--ai-transition);
+}
+
+.catalog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(11, 31, 58, 0.10);
+    border-color: rgba(200, 155, 60, 0.55);
+}
+
+.catalog-card-media {
+    position: relative;
+    background-color: var(--ai-white);
+    border-bottom: 1px solid var(--ai-steel-200);
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem;
+}
+
+.catalog-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.35s ease;
+}
+
+.catalog-card:hover .catalog-card-media img {
+    transform: scale(1.04);
+}
+
+.catalog-card-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background-color: var(--ai-navy);
+    color: #f6e09e;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.6rem;
+    border-radius: 4px;
+}
+
+.catalog-card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.catalog-card-cat {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ai-gold-hover);
+    margin-bottom: 0.35rem;
+}
+
+.catalog-card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ai-navy);
+    margin-bottom: 0.5rem;
+}
+
+.catalog-card-title a {
+    color: inherit;
+}
+
+.catalog-card-title a:hover {
+    color: var(--ai-blue);
+}
+
+.catalog-card-specs {
+    font-size: 0.8rem;
+    color: var(--ai-text-muted);
+    margin-bottom: 1rem;
+    flex-grow: 1;
+}
+
+.catalog-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.75rem;
+    margin-bottom: 0.9rem;
+    border-top: 1px dashed var(--ai-steel-200);
+    font-size: 0.8rem;
+}
+
+.catalog-price-note {
+    color: var(--ai-navy);
+    font-weight: 700;
+}
+
+.btn-ai-gold {
+    background-color: var(--ai-gold);
+    border-color: var(--ai-gold);
+    color: var(--ai-white);
+    font-weight: 600;
+    border-radius: var(--ai-radius-sm);
+}
+
+.btn-ai-gold:hover,
+.btn-ai-gold:focus {
+    background-color: var(--ai-gold-hover);
+    border-color: var(--ai-gold-hover);
+    color: var(--ai-white);
+}
+
+.btn-ai-navy {
+    background-color: var(--ai-navy);
+    border-color: var(--ai-navy);
+    color: var(--ai-white);
+    font-weight: 600;
+    border-radius: var(--ai-radius-sm);
+}
+
+.btn-ai-navy:hover,
+.btn-ai-navy:focus {
+    background-color: var(--ai-slate);
+    border-color: var(--ai-slate);
+    color: var(--ai-white);
+}
+
+.btn-whatsapp-solid {
+    background-color: var(--ai-whatsapp);
+    border-color: var(--ai-whatsapp);
+    color: var(--ai-white);
+    font-weight: 600;
+    border-radius: var(--ai-radius-sm);
+}
+
+.btn-whatsapp-solid:hover,
+.btn-whatsapp-solid:focus {
+    background-color: var(--ai-whatsapp-hover);
+    border-color: var(--ai-whatsapp-hover);
+    color: var(--ai-white);
+}
+
+/* Fallback box when photo file isn't added yet */
+.product-photo-fallback {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--ai-steel-500);
+    border-radius: var(--ai-radius-sm);
+    padding: 1rem;
+}
+
+.product-photo-fallback i {
+    font-size: 2.35rem;
+    color: var(--ai-navy);
+    opacity: 0.45;
+    margin-bottom: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+ * IndiaMART-Style Product Detail Layout
+ * -------------------------------------------------------------------------- */
+.pd-shell {
+    background-color: var(--ai-white);
+    border: 1px solid var(--ai-steel-200);
+    border-radius: var(--ai-radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--ai-shadow-sm);
+}
+
+.pd-main-stage {
+    position: relative;
+    background-color: var(--ai-white);
+    border: 1px solid var(--ai-steel-200);
+    border-radius: var(--ai-radius);
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.pd-main-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.pd-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.65rem;
+}
+
+.pd-thumb-btn {
+    background-color: var(--ai-white);
+    border: 2px solid var(--ai-steel-200);
+    border-radius: var(--ai-radius-sm);
+    padding: 0.3rem;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color var(--ai-transition), box-shadow var(--ai-transition);
+}
+
+.pd-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.pd-thumb-btn:hover,
+.pd-thumb-btn.active {
+    border-color: var(--ai-gold);
+    box-shadow: 0 0 0 2px rgba(200, 155, 60, 0.22);
+}
+
+.pd-price-box {
+    background-color: var(--ai-gold-soft);
+    border: 1px solid rgba(200, 155, 60, 0.35);
+    border-left: 4px solid var(--ai-gold);
+    border-radius: var(--ai-radius-sm);
+    padding: 0.9rem 1.15rem;
+    margin-bottom: 1.25rem;
+}
+
+.pd-specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.pd-specs-table th,
+.pd-specs-table td {
+    padding: 0.72rem 0.95rem;
+    border-bottom: 1px solid var(--ai-steel-200);
+    vertical-align: top;
+}
+
+.pd-specs-table th {
+    width: 38%;
+    background-color: #f8fafc;
+    color: var(--ai-navy);
+    font-weight: 600;
+}
+
+.pd-specs-table tr:last-child th,
+.pd-specs-table tr:last-child td {
+    border-bottom: none;
+}
+
+.pd-seller-card {
+    background-color: var(--ai-white);
+    border: 1px solid var(--ai-steel-200);
+    border-top: 3px solid var(--ai-navy);
+    border-radius: var(--ai-radius);
+    padding: 1.35rem;
+    box-shadow: var(--ai-shadow-sm);
+}
+
+.pd-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #065f46;
+    background-color: #d1fae5;
+    padding: 0.24rem 0.6rem;
+    border-radius: 999px;
+}
+
+.pd-app-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: #f8fafc;
+    border: 1px solid var(--ai-steel-200);
+    color: var(--ai-navy);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.48rem 0.85rem;
+    border-radius: var(--ai-radius-sm);
+}
+
+.pd-app-chip i {
+    color: var(--ai-gold-hover);
+}
+
+/* Lightbox modal image fit */
+/* Original visiting card logo icon (header & seller cards) */
+.brand-logo-icon {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 6px;
+}
+
+/* Original full logo framed cleanly on dark footer */
+.footer-logo-box {
+    background-color: var(--ai-white);
+    padding: 0.65rem 0.95rem;
+    border-radius: var(--ai-radius-sm);
+    box-shadow: var(--ai-shadow-sm);
+}
+
+.footer-logo-img {
+    height: 68px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.footer-gstin {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--ai-radius-sm);
+    padding: 0.3rem 0.7rem;
+    font-size: 0.8rem;
+}
+
+#productLightboxImg {
+    max-height: 75vh;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+ * 14. About, Gallery, Contact & SEO Blogs
+ * -------------------------------------------------------------------------- */
+.gallery-photo-card {
+    transition: transform var(--ai-transition), box-shadow var(--ai-transition), border-color var(--ai-transition);
+    cursor: pointer;
+}
+
+.gallery-photo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ai-shadow-md);
+    border-color: rgba(200, 155, 60, 0.55) !important;
+}
+
+.gallery-photo-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: var(--ai-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem;
+}
+
+.gallery-photo-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.35s ease;
+}
+
+.gallery-photo-card:hover .gallery-photo-media img {
+    transform: scale(1.04);
+}
+
+.gallery-zoom-badge {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: rgba(11, 31, 58, 0.85);
+    color: var(--ai-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.contact-info-card {
+    background-color: var(--ai-white);
+    border: 1px solid var(--ai-steel-200);
+    border-top: 3px solid var(--ai-navy);
+    border-radius: var(--ai-radius);
+    padding: 1.5rem;
+    box-shadow: var(--ai-shadow-sm);
+    transition: transform var(--ai-transition), box-shadow var(--ai-transition);
+}
+
+.contact-info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ai-shadow-md);
+}
+
+.last-border-none:last-child {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.hover-blue:hover {
+    color: var(--ai-blue) !important;
+}
+
+.blog-article-body p {
+    font-size: 1.02rem;
+    line-height: 1.8;
+}

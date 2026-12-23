@@ -1,0 +1,16 @@
+*.log
+*.tmp
+*.bak
+*.sql
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+config/*.local.php
+**/password*
+**/secrets*
+**/credentials*
+admin/
+vendor/
+node_modules/

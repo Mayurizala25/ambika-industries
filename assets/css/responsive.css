@@ -1,0 +1,118 @@
+/*
+ * Ambika Industries - Public Responsive Overrides
+ * Breakpoints aligned with Bootstrap 5.
+ */
+
+@media (max-width: 991.98px) {
+    .section-padding {
+        padding: 3.5rem 0;
+    }
+
+    .site-header .navbar-collapse {
+        background-color: var(--ai-white);
+        border-top: 1px solid var(--ai-steel-200);
+        margin-top: 0.75rem;
+        padding: 0.75rem 0 0.5rem;
+    }
+
+    .site-header .nav-link.active::after {
+        display: none;
+    }
+
+    .site-header .nav-link.active {
+        background-color: #eaf2fc;
+    }
+
+    .hero-section {
+        padding: 4rem 0 3.5rem;
+    }
+
+    .cta-banner {
+        padding: 2.25rem 1.75rem;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .site-topbar > .container > .d-flex > div:first-child > a:last-child {
+        display: none;
+    }
+
+    .site-topbar > .container > .d-flex {
+        gap: 0.5rem !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .site-topbar {
+        display: none;
+    }
+
+    .site-header .navbar {
+        min-height: 68px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-title {
+        font-size: 1.95rem;
+    }
+
+    .hero-stats .col-4 {
+        text-align: center;
+    }
+
+    .hero-stat-num {
+        font-size: 1.35rem;
+    }
+
+    .about-image-frame {
+        min-height: 260px;
+    }
+
+    .whatsapp-float {
+        width: 52px;
+        height: 52px;
+        font-size: 1.45rem;
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .back-to-top {
+        right: 19px;
+        bottom: 78px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .site-footer {
+        padding-top: 3rem;
+    }
+
+    .site-footer .footer-logo-box {
+        margin-bottom: 1.25rem;
+    }
+
+    .site-footer .row.g-4 > [class*="col-"] {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .brand-name {
+        font-size: 1rem;
+    }
+
+    .brand-sub {
+        font-size: 0.62rem;
+    }
+
+    .cta-banner {
+        padding: 1.85rem 1.25rem;
+        text-align: center;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+}
