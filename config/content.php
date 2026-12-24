@@ -21,8 +21,18 @@ function dbBlogs(): array
 {
     $pdo = getDatabaseConnection();
     if (!$pdo) return [];
-    $stmt = $pdo->query("SELECT b.*, c.name AS category_name, c.slug AS category_slug FROM blogs b LEFT JOIN categories c ON c.id=b.category_id WHERE b.status='published' ORDER BY COALESCE(published_at, created_at) DESC");
+    $stmt = $pdo->query("SELECT b.*, c.name AS category_name, c.slug AS category_slug FROM blogs b LEFT JOIN categories c ON c.id=b.category_id WHERE b.status='published' ORDER BY COALESCE(b.published_at, b.created_at) DESC");
     return $stmt->fetchAll();
+}
+
+function dbBlogBySlug(string $slug): ?array
+{
+    $pdo = getDatabaseConnection();
+    if (!$pdo) return null;
+    $stmt = $pdo->prepare("SELECT b.*, c.name AS category_name, c.slug AS category_slug FROM blogs b LEFT JOIN categories c ON c.id=b.category_id WHERE b.status='published' AND b.slug=? LIMIT 1");
+    $stmt->execute([$slug]);
+    $blog = $stmt->fetch();
+    return $blog ?: null;
 }
 
 function dbGallery(): array

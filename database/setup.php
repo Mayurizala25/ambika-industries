@@ -26,6 +26,16 @@ $dsn = 'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';charset=utf8mb4';
 try {
     $pdo = new PDO($dsn, DB_USER, DB_PASS, [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
     $pdo->exec(file_get_contents(__DIR__ . '/../database.sql'));
+    $columns = $pdo->query("SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA='ambika_industries' AND TABLE_NAME='blogs'")->fetchAll(PDO::FETCH_COLUMN);
+    $blogColumnSql = [
+        'excerpt' => 'ADD COLUMN excerpt TEXT NULL AFTER slug',
+        'author' => "ADD COLUMN author VARCHAR(120) NOT NULL DEFAULT 'Ambika Industries Team' AFTER image",
+        'read_time' => 'ADD COLUMN read_time VARCHAR(30) NULL AFTER author',
+        'tags' => 'ADD COLUMN tags TEXT NULL AFTER read_time',
+    ];
+    foreach ($blogColumnSql as $column => $sql) {
+        if (!in_array($column, $columns, true)) $pdo->exec('ALTER TABLE ambika_industries.blogs ' . $sql);
+    }
 
     $passwordHash = password_hash($adminPassword, PASSWORD_DEFAULT);
     $stmt = $pdo->prepare("INSERT INTO ambika_industries.admins (name,email,password_hash,phone) VALUES ('Administrator',?, ?, '+91 85019 82460') ON DUPLICATE KEY UPDATE name=VALUES(name)");

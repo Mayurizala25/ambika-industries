@@ -42,6 +42,19 @@ function uploadImage(array $file, string $folder): ?string
     return 'assets/uploads/' . $folder . '/' . $name;
 }
 
+function uniqueBlogSlug(PDO $pdo, string $title, int $id = 0): string
+{
+    $base = slugifyValue($title);
+    $slug = $base;
+    $number = 2;
+    while (true) {
+        $stmt = $pdo->prepare('SELECT id FROM blogs WHERE slug=? AND id<>? LIMIT 1');
+        $stmt->execute([$slug,$id]);
+        if (!$stmt->fetch()) return $slug;
+        $slug = $base . '-' . $number++;
+    }
+}
+
 $entity = $_POST['entity'] ?? '';
 $action = $_POST['action'] ?? '';
 $id = isset($_POST['id']) ? (int)$_POST['id'] : 0;
@@ -82,9 +95,21 @@ try {
         $status = in_array($_POST['status'] ?? 'draft',['draft','published'],true) ? $_POST['status'] : 'draft';
         $image = isset($_FILES['image']) ? uploadImage($_FILES['image'], 'blogs') : ($_POST['existing_image'] ?? null);
         $categoryId = !empty($_POST['category_id']) ? (int)$_POST['category_id'] : null;
-        $values = [$categoryId,$title,slugifyValue($title),$_POST['content']??null,$image,$_POST['seo_title']??null,$_POST['meta_description']??null,$status,$status==='published'?date('Y-m-d H:i:s'):null];
-        if ($action === 'create') $pdo->prepare('INSERT INTO blogs (category_id,title,slug,content,image,seo_title,meta_description,status,published_at) VALUES (?,?,?,?,?,?,?,?,?)')->execute($values);
-        else $pdo->prepare('UPDATE blogs SET category_id=?,title=?,slug=?,content=?,image=?,seo_title=?,meta_description=?,status=?,published_at=? WHERE id=?')->execute([...$values,$id]);
+        $slug = uniqueBlogSlug($pdo, $title, $action === 'update' ? $id : 0);
+        $publishedAt = null;
+        if ($status === 'published') {
+            if ($action === 'update') {
+                $stmt = $pdo->prepare('SELECT published_at,status FROM blogs WHERE id=?');
+                $stmt->execute([$id]);
+                $existing = $stmt->fetch();
+                $publishedAt = ($existing && $existing['status'] === 'published' && $existing['published_at']) ? $existing['published_at'] : date('Y-m-d H:i:s');
+            } else {
+                $publishedAt = date('Y-m-d H:i:s');
+            }
+        }
+        $values = [$categoryId,$title,$slug,$_POST['excerpt']??null,$_POST['content']??null,$image,$_POST['author']??'Ambika Industries Team',$_POST['read_time']??null,$_POST['tags']??null,$_POST['seo_title']??null,$_POST['meta_description']??null,$status,$publishedAt];
+        if ($action === 'create') $pdo->prepare('INSERT INTO blogs (category_id,title,slug,excerpt,content,image,author,read_time,tags,seo_title,meta_description,status,published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)')->execute($values);
+        else $pdo->prepare('UPDATE blogs SET category_id=?,title=?,slug=?,excerpt=?,content=?,image=?,author=?,read_time=?,tags=?,seo_title=?,meta_description=?,status=?,published_at=? WHERE id=?')->execute([...$values,$id]);
     } elseif ($entity === 'gallery') {
         $title = trim((string)($_POST['title'] ?? ''));
         if ($title === '') throw new RuntimeException('Photo title is required.');

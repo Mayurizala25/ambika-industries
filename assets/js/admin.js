@@ -201,6 +201,8 @@
         blogEditId = 0;
         document.getElementById('blogModalLabel').textContent = 'Add New Blog';
         if (blogForm) blogForm.reset();
+        document.getElementById('blogAuthor').value = 'Ambika Industries Team';
+        document.getElementById('blogStatus').value = 'Draft';
     });
     if (blogTable) blogTable.querySelectorAll('.edit-action').forEach(function (button) {
         button.addEventListener('click', function () {
@@ -210,6 +212,10 @@
             document.getElementById('blogTitle').value = row.querySelector('td strong').textContent.trim();
             document.getElementById('blogCategory').value = row.dataset.categoryId || '';
             document.getElementById('blogContent').value = row.dataset.content || '';
+            document.getElementById('blogExcerpt').value = row.dataset.excerpt || '';
+            document.getElementById('blogTags').value = row.dataset.tags || '';
+            document.getElementById('blogAuthor').value = row.dataset.author || 'Ambika Industries Team';
+            document.getElementById('blogReadTime').value = row.dataset.readTime || '';
             document.getElementById('blogSeoTitle').value = row.dataset.seo || '';
             document.getElementById('blogMetaDescription').value = row.dataset.meta || '';
             document.getElementById('blogStatus').value = row.querySelector('.blog-status').textContent.trim();
@@ -229,6 +235,10 @@
             payload.append('title', row.querySelector('td strong').textContent.trim());
             payload.append('category_id', row.dataset.categoryId || '');
             payload.append('content', row.dataset.content || '');
+            payload.append('excerpt', row.dataset.excerpt || '');
+            payload.append('author', row.dataset.author || 'Ambika Industries Team');
+            payload.append('read_time', row.dataset.readTime || '');
+            payload.append('tags', row.dataset.tags || '');
             payload.append('seo_title', row.dataset.seo || '');
             payload.append('meta_description', row.dataset.meta || '');
             payload.append('status', 'published');
@@ -246,6 +256,10 @@
         payload.append('title', document.getElementById('blogTitle').value.trim());
         payload.append('category_id', document.getElementById('blogCategory').value);
         payload.append('content', document.getElementById('blogContent').value.trim());
+        payload.append('excerpt', document.getElementById('blogExcerpt').value.trim());
+        payload.append('author', document.getElementById('blogAuthor').value.trim());
+        payload.append('read_time', document.getElementById('blogReadTime').value.trim());
+        payload.append('tags', document.getElementById('blogTags').value.trim());
         payload.append('seo_title', document.getElementById('blogSeoTitle').value.trim());
         payload.append('meta_description', document.getElementById('blogMetaDescription').value.trim());
         payload.append('status', document.getElementById('blogStatus').value.toLowerCase());

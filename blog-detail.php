@@ -1,9 +1,28 @@
 <?php
 require_once __DIR__ . '/config/site.php';
 require_once __DIR__ . '/config/blogs-data.php';
+require_once __DIR__ . '/config/content.php';
 
 $slug = isset($_GET['slug']) ? trim((string)$_GET['slug']) : 'ss-202-vs-ss-304-pipes-guide';
-$post = $blogsCatalog[$slug] ?? reset($blogsCatalog);
+$databaseBlog = dbBlogBySlug($slug);
+if ($databaseBlog) {
+    $post = [
+        'slug'=>$databaseBlog['slug'],
+        'title'=>$databaseBlog['title'],
+        'meta_desc'=>$databaseBlog['meta_description'] ?: '',
+        'category'=>$databaseBlog['category_name'] ?: 'News',
+        'cat_slug'=>$databaseBlog['category_slug'] ?: 'all',
+        'date'=>date('F j, Y', strtotime($databaseBlog['published_at'] ?: $databaseBlog['created_at'])),
+        'read_time'=>$databaseBlog['read_time'] ?: '4 min read',
+        'author'=>$databaseBlog['author'] ?: 'Ambika Industries Team',
+        'image'=>$databaseBlog['image'] ?: 'assets/images/products/ss-round-pipe.jpg',
+        'excerpt'=>$databaseBlog['excerpt'] ?: substr((string)$databaseBlog['content'], 0, 180),
+        'tags'=>array_values(array_filter(array_map('trim', explode(',', (string)($databaseBlog['tags'] ?? ''))))),
+        'sections'=>[['heading'=>'Article', 'body'=>$databaseBlog['content'] ?: '']],
+    ];
+} else {
+    $post = $blogsCatalog[$slug] ?? reset($blogsCatalog);
+}
 
 $pageTitle = $post['title'];
 $pageDescription = $post['meta_desc'];

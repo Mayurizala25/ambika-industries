@@ -47,9 +47,7 @@ $categories = $pdo ? $pdo->query("SELECT id,name FROM categories WHERE status='a
                 </label>
                 <select class="admin-filter" id="blogCategoryFilter" aria-label="Filter by category">
                     <option value="">All categories</option>
-                    <option value="Product Guide">Product Guide</option>
-                    <option value="Materials">Materials</option>
-                    <option value="Design">Design</option>
+                    <?php foreach ($categories as $category): ?><option value="<?php echo htmlspecialchars($category['name'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($category['name'], ENT_QUOTES, 'UTF-8'); ?></option><?php endforeach; ?>
                 </select>
             </div>
 
@@ -60,7 +58,7 @@ $categories = $pdo ? $pdo->query("SELECT id,name FROM categories WHERE status='a
                     </thead>
                     <tbody>
                         <?php foreach ($blogs as $blog): ?>
-                                                    <tr data-id="<?php echo (int)$blog['id']; ?>" data-category="<?php echo htmlspecialchars($blog['category_name'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" data-category-id="<?php echo (int)($blog['category_id'] ?? 0); ?>" data-content="<?php echo htmlspecialchars($blog['content'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" data-seo="<?php echo htmlspecialchars($blog['seo_title'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" data-meta="<?php echo htmlspecialchars($blog['meta_description'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" data-image="<?php echo htmlspecialchars($blog['image'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                                                    <tr data-id="<?php echo (int)$blog['id']; ?>" data-category="<?php echo htmlspecialchars($blog['category_name'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" data-category-id="<?php echo (int)($blog['category_id'] ?? 0); ?>" data-excerpt="<?php echo htmlspecialchars($blog['excerpt'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" data-content="<?php echo htmlspecialchars($blog['content'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" data-author="<?php echo htmlspecialchars($blog['author'] ?? 'Ambika Industries Team', ENT_QUOTES, 'UTF-8'); ?>" data-read-time="<?php echo htmlspecialchars($blog['read_time'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" data-tags="<?php echo htmlspecialchars($blog['tags'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" data-seo="<?php echo htmlspecialchars($blog['seo_title'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" data-meta="<?php echo htmlspecialchars($blog['meta_description'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" data-image="<?php echo htmlspecialchars($blog['image'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                                                         <td><strong><?php echo htmlspecialchars($blog['title'], ENT_QUOTES, 'UTF-8'); ?></strong></td>
                                                         <td><?php echo htmlspecialchars($blog['category_name'] ?? 'Uncategorized', ENT_QUOTES, 'UTF-8'); ?></td>
                                                         <td><span class="admin-status blog-status <?php echo $blog['status'] === 'draft' ? 'draft' : ''; ?>"><?php echo ucfirst($blog['status']); ?></span></td>
@@ -101,6 +99,14 @@ $categories = $pdo ? $pdo->query("SELECT id,name FROM categories WHERE status='a
                                 <textarea id="blogContent" rows="8" placeholder="Write blog content..." required></textarea>
                             </div>
                             <div class="admin-form-group">
+                                <label for="blogExcerpt">Excerpt</label>
+                                <textarea id="blogExcerpt" rows="3" maxlength="500" placeholder="Short article summary"></textarea>
+                            </div>
+                            <div class="admin-form-group">
+                                <label for="blogTags">Tags</label>
+                                <input type="text" id="blogTags" placeholder="Comma-separated tags">
+                            </div>
+                            <div class="admin-form-group">
                                 <label for="blogSeoTitle">SEO title</label>
                                 <input type="text" id="blogSeoTitle" placeholder="Search engine title">
                             </div>
@@ -132,6 +138,14 @@ $categories = $pdo ? $pdo->query("SELECT id,name FROM categories WHERE status='a
                                     <option>Draft</option>
                                     <option>Published</option>
                                 </select>
+                            </div>
+                            <div class="admin-form-group">
+                                <label for="blogAuthor">Author</label>
+                                <input type="text" id="blogAuthor" value="Ambika Industries Team">
+                            </div>
+                            <div class="admin-form-group">
+                                <label for="blogReadTime">Read time</label>
+                                <input type="text" id="blogReadTime" placeholder="4 min read">
                             </div>
                         </div>
                     </div>

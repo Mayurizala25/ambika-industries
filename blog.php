@@ -18,11 +18,11 @@ if ($databaseBlogs) {
             'category'=>$row['category_name'] ?: 'News',
             'cat_slug'=>$row['category_slug'] ?: 'all',
             'date'=>date('F j, Y', strtotime($row['published_at'] ?: $row['created_at'])),
-            'read_time'=>'4 min read',
-            'author'=>'Ambika Industries Team',
+            'read_time'=>$row['read_time'] ?: '4 min read',
+            'author'=>$row['author'] ?: 'Ambika Industries Team',
             'image'=>$row['image'] ?: 'assets/images/products/ss-round-pipe.jpg',
-            'excerpt'=>substr((string)$row['content'], 0, 180),
-            'tags'=>[],
+            'excerpt'=>$row['excerpt'] ?: substr((string)$row['content'], 0, 180),
+            'tags'=>array_values(array_filter(array_map('trim', explode(',', (string)($row['tags'] ?? ''))))),
         ];
     }
     $blogsCatalog = $databaseCatalog;
