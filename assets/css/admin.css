@@ -197,18 +197,32 @@ body {
 .blog-action-btn { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--admin-border); border-radius: 7px; background: #fff; color: var(--admin-muted); }
 .blog-action-btn:hover { color: var(--admin-blue); border-color: #bcdbea; }
 .blog-action-btn.delete-action:hover { color: #b42318; border-color: #f0b8b3; }
-.blog-modal { border: 0; border-radius: 14px; }
+.blog-modal { border: 0; border-radius: 14px; overflow: hidden; }
+.blog-modal.modal-content { display: flex; flex-direction: column; }
+.blog-modal form { min-height: 0; display: flex; flex: 1; flex-direction: column; }
 .blog-modal .modal-header, .blog-modal .modal-footer { border-color: var(--admin-border); }
-.blog-modal .modal-header { align-items: flex-start; }
+.blog-modal .modal-header { align-items: flex-start; background: #fbfcfd; }
 .blog-modal-eyebrow { color: var(--admin-blue); font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
-.blog-modal .modal-title { margin-top: 3px; font-size: 20px; }
-.blog-form-grid { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(220px,.7fr); gap: 20px; }
-.admin-form-group { display: grid; gap: 7px; margin-bottom: 16px; }
-.admin-form-group label { font-size: 12px; font-weight: 700; }
-.admin-form-group input, .admin-form-group textarea, .admin-form-group select { width: 100%; border: 1px solid var(--admin-border); border-radius: 8px; padding: 10px 12px; outline: 0; color: var(--admin-text); background: #fff; font-size: 13px; }
+.blog-modal .modal-title { margin: 3px 0 0; font-size: 20px; line-height: 1.25; }
+.blog-modal .modal-dialog { width: calc(100% - 32px); max-width: 1120px; height: calc(100vh - 32px); margin: 16px auto; }
+.blog-modal .modal-content { height: 100%; max-height: calc(100vh - 32px); }
+.blog-modal .modal-body { flex: 1; min-height: 0; overflow: hidden; }
+.blog-form-grid { height: 100%; display: grid; grid-template-columns: minmax(0,1.55fr) minmax(270px,.75fr); gap: 20px; }
+.blog-form-main, .blog-form-side { min-width: 0; }
+.admin-form-group { display: grid; gap: 5px; margin-bottom: 9px; }
+.admin-form-group:last-child { margin-bottom: 0; }
+.admin-form-group label { margin: 0; font-size: 12px; line-height: 1.2; font-weight: 700; }
+.admin-form-group input, .admin-form-group textarea, .admin-form-group select { width: 100%; border: 1px solid var(--admin-border); border-radius: 8px; padding: 8px 10px; outline: 0; color: var(--admin-text); background: #fff; font-size: 13px; }
+.admin-form-group textarea { resize: none; }
+#blogContent { height: 112px; }
+#blogExcerpt { height: 58px; }
+#blogMetaDescription { height: 58px; }
 .admin-form-group input:focus, .admin-form-group textarea:focus, .admin-form-group select:focus { border-color: #95bdd2; box-shadow: 0 0 0 3px rgba(22,136,199,.08); }
-.blog-image-upload { min-height: 150px; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px dashed #bccbd5; border-radius: 10px; color: var(--admin-muted) !important; background: #fafcfd; cursor: pointer; }
-.blog-image-upload i { color: var(--admin-blue); font-size: 28px; }
+.blog-image-field { display: grid; gap: 8px; }
+.blog-image-preview { display: none; width: 100%; height: 88px; object-fit: cover; border: 1px solid var(--admin-border); border-radius: 10px; background: #f6f8fa; }
+.blog-image-preview[src]:not([src=""]) { display: block; }
+.blog-image-upload { min-height: 74px; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px; margin: 0 !important; border: 1px dashed #bccbd5; border-radius: 10px; color: var(--admin-muted) !important; background: #fafcfd; cursor: pointer; }
+.blog-image-upload i { color: var(--admin-blue); font-size: 20px; }
 .blog-image-upload strong { color: var(--admin-charcoal); }
 .blog-image-upload span { font-size: 11px; }
 .category-toolbar { margin-bottom: 16px; }
@@ -266,10 +280,12 @@ body {
 .admin-toast.show { opacity: 1; transform: translateY(0); }
 .admin-toast.success i { color: #75d89c; }
 .admin-toast.error i { color: #ffaaa1; }
-.blog-modal .modal-header { padding: 18px 20px 14px; }
-.blog-modal .modal-body { padding: 20px; }
-.blog-modal .modal-footer { padding: 14px 20px; }
-.admin-form-group input, .admin-form-group textarea, .admin-form-group select { min-height: 42px; }
+.blog-modal .modal-header { flex: 0 0 auto; padding: 12px 20px 10px; }
+.blog-modal .modal-body { padding: 14px 20px; }
+.blog-modal .modal-footer { flex: 0 0 auto; padding: 9px 20px; gap: 8px; }
+.blog-modal .modal-footer .admin-primary-btn,
+.blog-modal .modal-footer .admin-secondary-btn { min-width: 118px; justify-content: center; }
+.admin-form-group input, .admin-form-group textarea, .admin-form-group select { min-height: 38px; }
 .admin-logout { margin: -8px 12px 18px; color: #b42318; border: 1px solid #f0d5d2; }
 .settings-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; }
 .settings-profile-top { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
@@ -328,6 +344,16 @@ body {
     .blog-table td:first-child { min-width: 190px; }
     .admin-page-heading { align-items: center; }
     .blog-form-grid { grid-template-columns: 1fr; }
+    .blog-modal { border-radius: 0; }
+    .blog-modal .modal-dialog { margin: 0; width: 100%; height: 100vh; max-width: none; }
+    .blog-modal .modal-content { min-height: 100vh; max-height: 100vh; border-radius: 0; }
+    .blog-modal .modal-header { padding: 16px; }
+    .blog-modal .modal-body { padding: 18px 16px; overflow-y: auto; }
+    .blog-modal form { overflow: hidden; }
+    .blog-form-grid { height: auto; }
+    .blog-modal .modal-footer { position: sticky; bottom: 0; z-index: 2; padding: 12px 16px; background: #fff; }
+    .blog-modal .modal-footer .admin-primary-btn,
+    .blog-modal .modal-footer .admin-secondary-btn { flex: 1; min-width: 0; }
     .category-table th:nth-child(2), .category-table td:nth-child(2) { display: none; }
     .category-name-cell { min-width: 150px; }
     .category-name-cell img { width: 46px; height: 46px; }

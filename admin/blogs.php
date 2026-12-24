@@ -80,7 +80,7 @@ $categories = $pdo ? $pdo->query("SELECT id,name FROM categories WHERE status='a
 </main>
 
 <div class="modal fade" id="blogModal" tabindex="-1" aria-labelledby="blogModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content blog-modal">
             <div class="modal-header">
                 <div><span class="blog-modal-eyebrow">Blog post</span><h2 class="modal-title" id="blogModalLabel">Add New Blog</h2></div>
@@ -125,11 +125,14 @@ $categories = $pdo ? $pdo->query("SELECT id,name FROM categories WHERE status='a
                             </div>
                             <div class="admin-form-group">
                                 <label for="blogImage">Featured image</label>
-                                <label class="blog-image-upload" for="blogImage">
-                                    <i class="bi bi-cloud-arrow-up"></i>
-                                    <strong>Choose image</strong>
-                                    <span>PNG or JPG</span>
-                                </label>
+                                <div class="blog-image-field">
+                                    <img id="blogImagePreview" class="blog-image-preview" alt="Blog featured image preview">
+                                    <label class="blog-image-upload" for="blogImage">
+                                        <i class="bi bi-cloud-arrow-up"></i>
+                                        <strong>Choose image</strong>
+                                        <span>PNG or JPG, up to 5 MB</span>
+                                    </label>
+                                </div>
                                 <input type="file" id="blogImage" accept="image/png,image/jpeg" hidden>
                             </div>
                             <div class="admin-form-group">

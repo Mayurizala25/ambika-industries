@@ -203,6 +203,8 @@
         if (blogForm) blogForm.reset();
         document.getElementById('blogAuthor').value = 'Ambika Industries Team';
         document.getElementById('blogStatus').value = 'Draft';
+        var blogPreview = document.getElementById('blogImagePreview');
+        if (blogPreview) blogPreview.removeAttribute('src');
     });
     if (blogTable) blogTable.querySelectorAll('.edit-action').forEach(function (button) {
         button.addEventListener('click', function () {
@@ -220,6 +222,11 @@
             document.getElementById('blogMetaDescription').value = row.dataset.meta || '';
             document.getElementById('blogStatus').value = row.querySelector('.blog-status').textContent.trim();
             blogForm.dataset.existingImage = row.dataset.image || '';
+            var blogPreview = document.getElementById('blogImagePreview');
+            if (blogPreview) {
+                if (row.dataset.image) blogPreview.src = '../' + row.dataset.image;
+                else blogPreview.removeAttribute('src');
+            }
         });
     });
     if (blogTable) blogTable.querySelectorAll('.delete-action').forEach(function (button) {
