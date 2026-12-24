@@ -226,6 +226,12 @@ document.addEventListener('DOMContentLoaded', function () {
             const ok = document.getElementById('contactFormSuccess');
             if (ok) ok.classList.remove('d-none');
 
+            fetch(contactPageForm.action || 'contact.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(new FormData(contactPageForm)).toString()
+            }).catch(function () {});
+
             if (waNumber) {
                 const url = 'https://wa.me/' + encodeURIComponent(waNumber) + '?text=' + encodeURIComponent(lines.join('\n'));
                 window.open(url, '_blank', 'noopener,noreferrer');

@@ -2,6 +2,7 @@
 *.tmp
 *.bak
 *.sql
+!database.sql
 *.sqlite
 *.sqlite3
 .env
@@ -12,5 +13,7 @@ config/*.local.php
 **/secrets*
 **/credentials*
 admin/
+!admin/
+!admin/**
 vendor/
 node_modules/

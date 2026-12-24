@@ -1,10 +1,36 @@
 <?php
 require_once __DIR__ . '/config/site.php';
 require_once __DIR__ . '/config/blogs-data.php';
+require_once __DIR__ . '/config/content.php';
 
 $pageTitle = 'SEO Blogs & Guides';
 $pageDescription = 'Stainless steel buying guides, SS 202 vs SS 304 comparisons, railing tips, and fabrication insights from Ambika Industries, Rajkot.';
 $activePage = 'blog';
+
+$databaseBlogs = dbBlogs();
+if ($databaseBlogs) {
+    $databaseCatalog = [];
+    foreach ($databaseBlogs as $row) {
+        $databaseCatalog[$row['slug']] = [
+            'slug'=>$row['slug'],
+            'title'=>$row['title'],
+            'meta_desc'=>$row['meta_description'] ?: '',
+            'category'=>$row['category_name'] ?: 'News',
+            'cat_slug'=>$row['category_slug'] ?: 'all',
+            'date'=>date('F j, Y', strtotime($row['published_at'] ?: $row['created_at'])),
+            'read_time'=>'4 min read',
+            'author'=>'Ambika Industries Team',
+            'image'=>$row['image'] ?: 'assets/images/products/ss-round-pipe.jpg',
+            'excerpt'=>substr((string)$row['content'], 0, 180),
+            'tags'=>[],
+        ];
+    }
+    $blogsCatalog = $databaseCatalog;
+    $blogFilterGroups = ['all'=>'All Articles'];
+    foreach ($databaseBlogs as $row) {
+        if (!empty($row['category_slug'])) $blogFilterGroups[$row['category_slug']] = $row['category_name'];
+    }
+}
 
 $featuredBlog = reset($blogsCatalog);
 $waUrl = 'https://wa.me/' . rawurlencode($siteContact['whatsapp'])

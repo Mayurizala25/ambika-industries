@@ -1,10 +1,33 @@
 <?php
 require_once __DIR__ . '/config/site.php';
 require_once __DIR__ . '/config/products-data.php';
+require_once __DIR__ . '/config/content.php';
 
 $pageTitle = 'Products';
 $pageDescription = 'Explore stainless steel pipes, tubes, sheets, slotted railing pipes, bars, angles, and PVD profiles from Ambika Industries, Rajkot.';
 $activePage = 'products';
+
+$databaseProducts = dbProducts();
+if ($databaseProducts) {
+    $databaseCatalog = [];
+    foreach ($databaseProducts as $row) {
+        $slug = $row['slug'];
+        $databaseCatalog[$slug] = [
+            'slug'=>$slug,
+            'name'=>$row['name'],
+            'category'=>$row['category_name'] ?? 'Product',
+            'cat_slug'=>$row['category_slug'] ?? 'all',
+            'badge'=>'',
+            'price_note'=>$row['price'] ?: 'Contact for Best Price',
+            'moq'=>$row['moq'] ?: 'As Required',
+            'image'=>$row['image'] ?: 'assets/images/products/ss-round-pipe.jpg',
+            'short_desc'=>$row['description'] ?: '',
+            'description'=>$row['description'] ?: '',
+            'specs'=>array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string)$row['specifications']))),
+        ];
+    }
+    $productsCatalog = $databaseCatalog;
+}
 
 $selectedCategory = isset($_GET['category']) ? trim((string)$_GET['category']) : 'all';
 if (!array_key_exists($selectedCategory, $productFilterGroups)) {

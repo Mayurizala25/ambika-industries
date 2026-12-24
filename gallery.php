@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config/site.php';
+require_once __DIR__ . '/config/content.php';
 
 $pageTitle = 'Gallery';
 $pageDescription = 'View stainless steel pipes, mirror sheets, slotted tubes, angles, bars, and Ambika Industries branding gallery.';
@@ -12,7 +13,21 @@ $galleryFilters = [
     'structurals' => 'Bars, Angles & Patti',
 ];
 
-$galleryItems = [
+$databaseGallery = dbGallery();
+$galleryItems = [];
+if ($databaseGallery) {
+    foreach ($databaseGallery as $photo) {
+        $label = strtolower($photo['category']);
+        $cat = str_contains($label, 'sheet') ? 'sheets' : (str_contains($label, 'struct') ? 'structurals' : 'pipes');
+        $galleryItems[] = [
+            'src'=>$photo['image'],
+            'title'=>$photo['title'],
+            'cat'=>$cat,
+            'label'=>$photo['category'],
+        ];
+    }
+}
+if (!$galleryItems) $galleryItems = [
     [
         'src'   => 'assets/images/products/ss-round-pipe.jpg',
         'title' => 'Stainless Steel Round Pipe Bundle',

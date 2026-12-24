@@ -1,5 +1,26 @@
 <?php
 require_once __DIR__ . '/config/site.php';
+require_once __DIR__ . '/config/database.php';
+
+$enquirySuccess = false;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name = trim((string)($_POST['name'] ?? ''));
+    $phone = trim((string)($_POST['phone'] ?? ''));
+    $message = trim((string)($_POST['message'] ?? ''));
+    $pdo = getDatabaseConnection();
+    if ($pdo && $name !== '' && $phone !== '' && $message !== '') {
+        $stmt = $pdo->prepare('INSERT INTO enquiries (customer_name,phone,email,product,quantity,message,status) VALUES (?,?,?,?,?,?,\'new\')');
+        $stmt->execute([
+            trim((string)($_POST['name'] ?? '')),
+            trim((string)($_POST['phone'] ?? '')),
+            trim((string)($_POST['email'] ?? '')),
+            trim((string)($_POST['product'] ?? 'General Enquiry')),
+            trim((string)($_POST['quantity'] ?? '')),
+            trim((string)($_POST['message'] ?? '')),
+        ]);
+        $enquirySuccess = true;
+    }
+}
 
 $pageTitle = 'Contact Us';
 $pageDescription = 'Contact Ambika Industries in Padavla G.I.D.C., Rajkot, Gujarat. Call Dineshbhai Vora (+91 85019 82460) or Bhavin Vora (+91 70325 55528).';

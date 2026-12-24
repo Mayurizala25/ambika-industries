@@ -1,9 +1,44 @@
 <?php
 require_once __DIR__ . '/config/site.php';
 require_once __DIR__ . '/config/products-data.php';
+require_once __DIR__ . '/config/content.php';
 
 $requestedSlug = isset($_GET['slug']) ? trim((string)$_GET['slug']) : 'ss-square-pipe';
 $product = $productsCatalog[$requestedSlug] ?? $productsCatalog['ss-square-pipe'];
+
+$databaseProduct = null;
+foreach (dbProducts() as $row) {
+    if ($row['slug'] === $requestedSlug) {
+        $databaseProduct = $row;
+        break;
+    }
+}
+if ($databaseProduct) {
+    $specLines = array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string)$databaseProduct['specifications'])));
+    $specs = [];
+    foreach ($specLines as $line) {
+        $parts = array_map('trim', explode(':', $line, 2));
+        $specs[$parts[0]] = $parts[1] ?? $parts[0];
+    }
+    if (!$specs) $specs = ['Specifications' => 'Available on request'];
+    $image = $databaseProduct['image'] ?: 'assets/images/products/ss-round-pipe.jpg';
+    $product = [
+        'slug' => $databaseProduct['slug'],
+        'name' => $databaseProduct['name'],
+        'category' => $databaseProduct['category_name'] ?: 'Pipes & Tubes',
+        'cat_slug' => $databaseProduct['category_slug'] ?: 'pipes-tubes',
+        'badge' => 'Manufacturer Product',
+        'price_note' => $databaseProduct['price'] ?: 'Contact for Best Price',
+        'moq' => $databaseProduct['moq'] ?: 'As Required',
+        'image' => $image,
+        'gallery' => [['src'=>$image,'alt'=>$databaseProduct['name']]],
+        'short_desc' => $databaseProduct['description'] ?: 'Stainless steel product supplied by Ambika Industries.',
+        'description' => $databaseProduct['description'] ?: 'Quality stainless steel product supplied by Ambika Industries.',
+        'specs' => $specs,
+        'applications' => ['Architectural Fabrication','Commercial Projects','Industrial Applications'],
+        'highlights' => ['Quality-tested stainless steel','Bulk and custom supply','Rajkot manufacturer support'],
+    ];
+}
 
 $pageTitle = $product['name'];
 $pageDescription = $product['short_desc'] . ' — ' . SITE_NAME . ', Rajkot.';
