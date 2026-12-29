@@ -20,7 +20,7 @@ The setup script creates and seeds the tables and administrator. For a hosted se
 
 ## Hosting
 
-Use PHP/MySQL hosting with persistent disk storage for `assets/uploads` and normal PHP sessions. Configure the database variables above and keep credentials out of Git. Vercel's container runtime can execute PHP, but its containers do not provide durable shared uploads or sessions by default; this application needs shared object storage and session storage integrations before the admin panel is suitable for Vercel production.
+Use PHP/MySQL hosting with persistent disk storage for `assets/uploads` and normal PHP sessions. Create a database and database user in the hosting panel, copy `config/deployment.example.php` to the ignored `config/deployment.local.php`, and enter the host-provided credentials there. Keep this local config file out of Git. Run `database/setup.php` once with its setup token, then clear the setup values from the local config. Vercel's container runtime can execute PHP, but its containers do not provide durable shared uploads or sessions by default; this application needs shared object storage and session storage integrations before the admin panel is suitable for Vercel production.
 
 The Vercel container configuration in this repository serves the public PHP pages only. It blocks `/admin` and `/database` because no production database or durable upload/session services are configured there. Quote submissions therefore require PHP/MySQL hosting to be stored, and the admin panel is unavailable on the Vercel deployment.
 

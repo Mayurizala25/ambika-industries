@@ -1,11 +1,19 @@
 <?php
 declare(strict_types=1);
 
-define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
-define('DB_PORT', getenv('DB_PORT') ?: '3306');
-define('DB_NAME', getenv('DB_NAME') ?: 'ambika_industries');
-define('DB_USER', getenv('DB_USER') ?: 'root');
-define('DB_PASS', getenv('DB_PASS') ?: '');
+$deploymentConfig = [];
+$deploymentConfigFile = __DIR__ . '/deployment.local.php';
+if (is_file($deploymentConfigFile)) {
+    $loadedConfig = require $deploymentConfigFile;
+    if (is_array($loadedConfig)) $deploymentConfig = $loadedConfig;
+}
+$databaseConfig = is_array($deploymentConfig['database'] ?? null) ? $deploymentConfig['database'] : [];
+
+define('DB_HOST', (string)($databaseConfig['host'] ?? getenv('DB_HOST') ?: '127.0.0.1'));
+define('DB_PORT', (string)($databaseConfig['port'] ?? getenv('DB_PORT') ?: '3306'));
+define('DB_NAME', (string)($databaseConfig['name'] ?? getenv('DB_NAME') ?: 'ambika_industries'));
+define('DB_USER', (string)($databaseConfig['user'] ?? getenv('DB_USER') ?: 'root'));
+define('DB_PASS', (string)($databaseConfig['password'] ?? getenv('DB_PASS') ?: ''));
 
 function getDatabaseConnection(): ?PDO
 {
