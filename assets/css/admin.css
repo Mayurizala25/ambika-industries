@@ -288,6 +288,7 @@ body {
 .admin-form-group input, .admin-form-group textarea, .admin-form-group select { min-height: 38px; }
 .admin-logout { margin: -8px 12px 18px; color: #b42318; border: 1px solid #f0d5d2; }
 .settings-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; }
+.settings-grid.settings-profile-only { grid-template-columns: minmax(0, 1fr); }
 .settings-profile-top { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
 .settings-avatar { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 50%; background: var(--admin-maroon); color: #fff; font-size: 22px; font-weight: 800; }
 .settings-profile-top strong, .settings-profile-top span { display: block; }

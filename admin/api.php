@@ -118,7 +118,14 @@ try {
         if ($action === 'create') $pdo->prepare('INSERT INTO gallery (title,category,image) VALUES (?,?,?)')->execute([$title,$_POST['category']??'Products',$image]);
         else $pdo->prepare('UPDATE gallery SET title=?,category=?,image=? WHERE id=?')->execute([$title,$_POST['category']??'Products',$image,$id]);
     } elseif ($entity === 'enquiries') {
-        $values = [$_POST['customer_name']??'',$_POST['phone']??null,$_POST['email']??null,$_POST['product']??null,$_POST['quantity']??null,$_POST['message']??null,strtolower((string)($_POST['status']??'new'))];
+        $customerName = trim((string)($_POST['customer_name'] ?? ''));
+        $email = trim((string)($_POST['email'] ?? ''));
+        $status = strtolower(trim((string)($_POST['status'] ?? 'new')));
+        if ($customerName === '') throw new RuntimeException('Customer name is required.');
+        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) throw new RuntimeException('Enter a valid email address.');
+        if (!in_array($status, ['new','contacted','converted','closed'], true)) throw new RuntimeException('Invalid lead status.');
+        if ($action === 'update' && !$id) throw new RuntimeException('A valid lead is required.');
+        $values = [$customerName,trim((string)($_POST['phone']??'')) ?: null,$email ?: null,trim((string)($_POST['product']??'')) ?: null,trim((string)($_POST['quantity']??'')) ?: null,trim((string)($_POST['message']??'')) ?: null,$status];
         if ($action === 'create') $pdo->prepare('INSERT INTO enquiries (customer_name,phone,email,product,quantity,message,status) VALUES (?,?,?,?,?,?,?)')->execute($values);
         else $pdo->prepare('UPDATE enquiries SET customer_name=?,phone=?,email=?,product=?,quantity=?,message=?,status=? WHERE id=?')->execute([...$values,$id]);
     } else {

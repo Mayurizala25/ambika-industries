@@ -14,20 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifyCsrf()) {
         $_SESSION['admin_name'] = trim((string)$_POST['profile_name']);
         $_SESSION['admin_email'] = strtolower(trim((string)$_POST['profile_email']));
         $settingsMessage = 'Profile updated.';
-    } elseif (isset($_POST['password_submit']) && $pdo) {
-        $stmt = $pdo->prepare('SELECT password_hash FROM admins WHERE id=?');
-        $stmt->execute([$_SESSION['admin_id']]);
-        $admin = $stmt->fetch();
-        $new = (string)$_POST['new_password'];
-        $confirm = (string)$_POST['confirm_password'];
-        if (!$admin || !password_verify((string)$_POST['current_password'], $admin['password_hash'])) {
-            $settingsMessage = 'Current password is incorrect.';
-        } elseif ($new !== $confirm || strlen($new) < 8) {
-            $settingsMessage = 'Password must match and contain at least 8 characters.';
-        } else {
-            $pdo->prepare('UPDATE admins SET password_hash=? WHERE id=?')->execute([password_hash($new,PASSWORD_DEFAULT),$_SESSION['admin_id']]);
-            $settingsMessage = 'Password updated.';
-        }
     }
 }
 require_once __DIR__ . '/../config/site.php';
@@ -41,9 +27,9 @@ require_once __DIR__ . '/includes/sidebar.php';
         <div class="admin-actions"><button class="admin-icon-btn" type="button" aria-label="Notifications"><i class="bi bi-bell"></i><span class="admin-notification-dot"></span></button><div class="admin-profile"><div class="admin-avatar">AI</div><div class="admin-profile-copy"><strong>Administrator</strong><small>Admin</small></div></div></div>
     </header>
     <div class="admin-content">
-        <div class="admin-page-heading"><div><h1>Settings</h1><p>Manage administrator profile and account security</p></div></div>
+        <div class="admin-page-heading"><div><h1>Settings</h1><p>Manage administrator profile</p></div></div>
         <?php if ($settingsMessage): ?><div class="alert alert-success py-2 small"><?php echo htmlspecialchars($settingsMessage, ENT_QUOTES, 'UTF-8'); ?></div><?php endif; ?>
-        <section class="settings-grid">
+        <section class="settings-grid settings-profile-only">
             <article class="admin-panel settings-profile-panel">
                 <div class="admin-panel-head"><h2>Profile Details</h2></div>
                 <form id="profileForm" method="post">
@@ -59,16 +45,6 @@ require_once __DIR__ . '/includes/sidebar.php';
                         <div class="admin-form-group"><label for="profileRole">Role</label><input type="text" id="profileRole" value="Administrator" readonly></div>
                     </div>
                     <button type="submit" class="admin-primary-btn"><i class="bi bi-check-lg"></i> Save Profile</button>
-                </form>
-            </article>
-            <article class="admin-panel settings-password-panel">
-                <div class="admin-panel-head"><h2>Change Password</h2></div>
-                <form id="passwordForm" method="post">
-                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="password_submit" value="1">
-                    <div class="admin-form-group"><label for="currentPassword">Current password</label><div class="admin-input-wrap"><i class="bi bi-lock"></i><input type="password" id="currentPassword" name="current_password" placeholder="Enter current password" required><button type="button" class="password-toggle" aria-label="Show password"><i class="bi bi-eye"></i></button></div></div>
-                    <div class="admin-form-group"><label for="newPassword">New password</label><div class="admin-input-wrap"><i class="bi bi-key"></i><input type="password" id="newPassword" name="new_password" placeholder="Enter new password" required><button type="button" class="password-toggle" aria-label="Show password"><i class="bi bi-eye"></i></button></div></div>
-                    <div class="admin-form-group"><label for="confirmPassword">Confirm password</label><div class="admin-input-wrap"><i class="bi bi-key-fill"></i><input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm new password" required><button type="button" class="password-toggle" aria-label="Show password"><i class="bi bi-eye"></i></button></div></div>
-                    <button type="submit" class="admin-primary-btn"><i class="bi bi-shield-check"></i> Update Password</button>
                 </form>
             </article>
         </section>

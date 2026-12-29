@@ -326,6 +326,91 @@
         postCrud(payload, galleryEditId ? 'Photo updated.' : 'Photo created.');
     });
 
+    // Lead management uses the same enquiries table as public contact and quote forms.
+    var leadTable = document.getElementById('leadTable');
+    var leadSearch = document.getElementById('leadSearch');
+    var leadStatusFilter = document.getElementById('leadStatusFilter');
+    var leadForm = document.getElementById('leadForm');
+    var leadEditId = 0;
+    var leadReadOnly = false;
+    function filterLeads() {
+        if (!leadTable) return;
+        var term = leadSearch ? leadSearch.value.toLowerCase().trim() : '';
+        var status = leadStatusFilter ? leadStatusFilter.value : '';
+        leadTable.querySelectorAll('tbody tr:not(.lead-empty-row)').forEach(function (row) {
+            row.hidden = !row.textContent.toLowerCase().includes(term) || (status && row.dataset.status !== status);
+        });
+    }
+    if (leadSearch) leadSearch.addEventListener('input', filterLeads);
+    if (leadStatusFilter) leadStatusFilter.addEventListener('change', filterLeads);
+
+    function setLeadFormDisabled(disabled) {
+        if (!leadForm) return;
+        leadForm.querySelectorAll('input, textarea, select').forEach(function (field) { field.disabled = disabled; });
+        var save = document.getElementById('leadSaveButton');
+        if (save) save.hidden = disabled;
+    }
+    function populateLeadForm(row, readOnly) {
+        leadEditId = row ? parseInt(row.dataset.id, 10) : 0;
+        leadReadOnly = !!readOnly;
+        document.getElementById('leadModalLabel').textContent = readOnly ? 'View Lead' : (leadEditId ? 'Edit Lead' : 'Add Lead');
+        document.getElementById('leadName').value = row ? row.dataset.name : '';
+        document.getElementById('leadPhone').value = row ? row.dataset.phone : '';
+        document.getElementById('leadEmail').value = row ? row.dataset.email : '';
+        document.getElementById('leadProduct').value = row ? row.dataset.product : '';
+        document.getElementById('leadQuantity').value = row ? row.dataset.quantity : '';
+        document.getElementById('leadMessage').value = row ? row.dataset.message : '';
+        document.getElementById('leadStatus').value = row ? row.dataset.status : 'new';
+        setLeadFormDisabled(readOnly);
+    }
+    var addLeadButton = document.getElementById('addLeadButton');
+    if (addLeadButton) addLeadButton.addEventListener('click', function () { populateLeadForm(null, false); });
+    if (leadTable) {
+        leadTable.querySelectorAll('.lead-view').forEach(function (button) {
+            button.addEventListener('click', function () { populateLeadForm(button.closest('tr'), true); });
+        });
+        leadTable.querySelectorAll('.lead-edit').forEach(function (button) {
+            button.addEventListener('click', function () { populateLeadForm(button.closest('tr'), false); });
+        });
+        leadTable.querySelectorAll('.lead-delete').forEach(function (button) {
+            button.addEventListener('click', function () { deleteRecord('enquiries', button.closest('tr').dataset.id); });
+        });
+        leadTable.querySelectorAll('.lead-status-select').forEach(function (select) {
+            select.addEventListener('change', function () {
+                var row = select.closest('tr');
+                var payload = new FormData();
+                payload.append('entity', 'enquiries');
+                payload.append('action', 'update');
+                payload.append('id', row.dataset.id);
+                payload.append('customer_name', row.dataset.name);
+                payload.append('phone', row.dataset.phone);
+                payload.append('email', row.dataset.email);
+                payload.append('product', row.dataset.product);
+                payload.append('quantity', row.dataset.quantity);
+                payload.append('message', row.dataset.message);
+                payload.append('status', select.value);
+                postCrud(payload, 'Lead status updated.');
+            });
+        });
+    }
+    if (leadForm) leadForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (leadReadOnly) return;
+        if (!leadForm.checkValidity()) { leadForm.reportValidity(); return; }
+        var payload = new FormData();
+        payload.append('entity', 'enquiries');
+        payload.append('action', leadEditId ? 'update' : 'create');
+        if (leadEditId) payload.append('id', leadEditId);
+        payload.append('customer_name', document.getElementById('leadName').value.trim());
+        payload.append('phone', document.getElementById('leadPhone').value.trim());
+        payload.append('email', document.getElementById('leadEmail').value.trim());
+        payload.append('product', document.getElementById('leadProduct').value.trim());
+        payload.append('quantity', document.getElementById('leadQuantity').value.trim());
+        payload.append('message', document.getElementById('leadMessage').value.trim());
+        payload.append('status', document.getElementById('leadStatus').value);
+        postCrud(payload, leadEditId ? 'Lead updated.' : 'Lead added.');
+    });
+
     // Password visibility and settings remain native form submissions.
     var loginPasswordToggle = document.getElementById('loginPasswordToggle');
     if (loginPasswordToggle) loginPasswordToggle.addEventListener('click', function () {
