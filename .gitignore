@@ -17,3 +17,4 @@ admin/
 !admin/**
 vendor/
 node_modules/
+.vercel
